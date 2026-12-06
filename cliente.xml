@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cliente xmlns="https://techstore.example/clientes/v1" id="CLI-004217">
+  <nome>Ana Silva</nome>
+  <nif>123456789</nif>
+  <email>ana.silva@example.org</email>
+  <telefone>+351912345678</telefone>
+  <morada>
+    <rua>Rua das Flores, 12</rua>
+    <codigoPostal>2430-123</codigoPostal>
+    <localidade>Marinha Grande</localidade>
+    <pais>PT</pais>
+  </morada>
+  <estado>ativo</estado>
+  <criadoEm>2026-11-03T10:15:00Z</criadoEm>
+</cliente>

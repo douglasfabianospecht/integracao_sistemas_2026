@@ -1,0 +1,15 @@
+{
+  "id": "CLI-004217",
+  "nome": "Ana Silva",
+  "nif": "123456789",
+  "email": "ana.silva@example.org",
+  "telefones": ["+351912345678"],
+  "morada": {
+    "rua": "Rua das Flores, 12",
+    "codigoPostal": "2430-123",
+    "localidade": "Marinha Grande",
+    "pais": "PT"
+  },
+  "estado": "ativo",
+  "criadoEm": "2026-11-03T10:15:00Z"
+}

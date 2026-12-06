@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://techstore.example/schemas/cliente/v1",
+  "title": "Cliente",
+  "type": "object",
+  "required": ["id", "nome", "nif", "email", "morada", "estado", "criadoEm"],
+  "additionalProperties": true,
+  "properties": {
+    "id":       { "type": "string", "pattern": "^CLI-[0-9]{6}$" },
+    "nome":     { "type": "string", "minLength": 1 },
+    "nif":      { "type": "string", "pattern": "^[0-9]{9}$" },
+    "email":    { "type": "string", "format": "email" },
+    "telefones":{ "type": "array", "items": { "type": "string" } },
+    "morada": {
+      "type": "object",
+      "required": ["rua", "codigoPostal", "localidade", "pais"],
+      "properties": {
+        "rua":          { "type": "string" },
+        "codigoPostal": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{3}$" },
+        "localidade":   { "type": "string" },
+        "pais":         { "type": "string", "pattern": "^[A-Z]{2}$" }
+      }
+    },
+    "estado":   { "enum": ["ativo", "suspenso", "encerrado"] },
+    "criadoEm": { "type": "string", "format": "date-time" }
+  }
+}

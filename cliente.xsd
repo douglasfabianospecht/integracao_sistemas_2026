@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="https://techstore.example/clientes/v1"
+           targetNamespace="https://techstore.example/clientes/v1"
+           elementFormDefault="qualified">
+  <xs:simpleType name="EstadoCliente">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ativo"/>
+      <xs:enumeration value="suspenso"/>
+      <xs:enumeration value="encerrado"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="NIF">
+    <xs:restriction base="xs:string"><xs:pattern value="[0-9]{9}"/></xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="Morada">
+    <xs:sequence>
+      <xs:element name="rua" type="xs:string"/>
+      <xs:element name="codigoPostal"><xs:simpleType><xs:restriction base="xs:string"><xs:pattern value="[0-9]{4}-[0-9]{3}"/></xs:restriction></xs:simpleType></xs:element>
+      <xs:element name="localidade" type="xs:string"/>
+      <xs:element name="pais"><xs:simpleType><xs:restriction base="xs:string"><xs:pattern value="[A-Z]{2}"/></xs:restriction></xs:simpleType></xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cliente">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="nome" type="xs:string"/>
+        <xs:element name="nif" type="NIF"/>
+        <xs:element name="email" type="xs:string"/>
+        <xs:element name="telefone" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="morada" type="Morada"/>
+        <xs:element name="estado" type="EstadoCliente"/>
+        <xs:element name="criadoEm" type="xs:dateTime"/>
+      </xs:sequence>
+      <xs:attribute name="id" use="required">
+        <xs:simpleType><xs:restriction base="xs:string"><xs:pattern value="CLI-[0-9]{6}"/></xs:restriction></xs:simpleType>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
